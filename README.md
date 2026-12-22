@@ -9,10 +9,6 @@ An editorial, ink-and-fountain-pen personal portfolio built with pure HTML5, CSS
 - **Typography**: `Caveat` for pen-written headings paired with `DM Sans` for editorial content.
 - **Interactive Details**: Short typographic glitch on hover over the hero name, clickable resting pen handwritten-index menu, dynamic contrast-switching circular cursor, and scroll-synced one-card-at-a-time Skills showcase.
 
-## Live Site
-
-- **GitHub Pages**: `https://arnav-inamdar.github.io/Arnav-Portfolio/`
-
 ## Run Locally
 
 Open `index.html` directly or serve the folder with any static HTTP server.
