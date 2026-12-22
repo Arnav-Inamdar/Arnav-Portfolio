@@ -1,0 +1,1362 @@
+/* ==========================================================================
+   ARNAV PORTFOLIO — EDITORIAL INK DESIGN SYSTEM
+   Exact Palette:
+     Cream:        #F3EEE3
+     Ink Black:    #111111
+     Burnt Orange: #D9541E
+   4 Full-Screen Pages:
+     Page 1: Landing (Cream)
+     Page 2: About Me + Academics (Ink Black w/ Burnt Orange Academics panel)
+     Page 3: My Skills (Cream w/ rotating Ink / Orange / Cream cards)
+     Page 4: Contact (Burnt Orange w/ Ink Black & Cream typography)
+   ========================================================================== */
+
+:root {
+  --cream: #F3EEE3;
+  --ink: #111111;
+  --orange: #D9541E;
+
+  /* Derived subtle opacity tints strictly from the 3 palette colors */
+  --ink-muted: rgba(17, 17, 17, 0.78);
+  --ink-hairline: rgba(17, 17, 17, 0.24);
+  --cream-muted: rgba(243, 238, 227, 0.8);
+  --cream-hairline: rgba(243, 238, 227, 0.22);
+
+  /* Typography */
+  --font-sans: 'DM Sans', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+  --font-hand: 'Caveat', 'Kalam', cursive;
+
+  /* Layout */
+  --container-max: 1240px;
+  --gutter: clamp(1.5rem, 4.5vw, 4.5rem);
+
+  /* Fountain Pen default palette (cream surface) */
+  --pen-barrel-dark: #111111;
+  --pen-barrel-mid: #232323;
+  --pen-barrel-shine: #404040;
+  --pen-barrel-edge: #0B0B0B;
+  --pen-outline: rgba(17, 17, 17, 0.85);
+  --pen-shine-line: #F3EEE3;
+  --pen-accent: #D9541E;
+  --pen-clip-edge: rgba(17, 17, 17, 0.55);
+  --pen-trim-hi: #F3EEE3;
+  --pen-nib-side: #C9B99D;
+  --pen-nib-hi: #F3EEE3;
+  --pen-nib-core: #E5D9C4;
+  --pen-nib-stroke: #111111;
+  --pen-nib-engrave: #111111;
+  --pen-slit: #111111;
+  --pen-shadow-color: rgba(17, 17, 17, 0.16);
+}
+
+/* Surface-aware fountain pen adaptations for guaranteed visibility */
+.fountain-pen-rig[data-surface="ink"] {
+  --pen-barrel-dark: #1A1A1A;
+  --pen-barrel-mid: #2C2C2C;
+  --pen-barrel-shine: #4A4A4A;
+  --pen-barrel-edge: #111111;
+  --pen-outline: rgba(243, 238, 227, 0.78);
+  --pen-shine-line: #F3EEE3;
+  --pen-accent: #D9541E;
+  --pen-clip-edge: rgba(243, 238, 227, 0.45);
+  --pen-trim-hi: #F3EEE3;
+  --pen-nib-side: #CBC2B0;
+  --pen-nib-hi: #F3EEE3;
+  --pen-nib-core: #EFE7D8;
+  --pen-nib-stroke: #111111;
+  --pen-nib-engrave: #111111;
+  --pen-slit: #111111;
+  --pen-shadow-color: rgba(0, 0, 0, 0.35);
+}
+
+.fountain-pen-rig[data-surface="orange"] {
+  --pen-barrel-dark: #111111;
+  --pen-barrel-mid: #1E1E1E;
+  --pen-barrel-shine: #3B3B3B;
+  --pen-barrel-edge: #0A0A0A;
+  --pen-outline: rgba(17, 17, 17, 0.95);
+  --pen-shine-line: #F3EEE3;
+  --pen-accent: #F3EEE3;
+  --pen-clip-edge: rgba(17, 17, 17, 0.65);
+  --pen-trim-hi: #F3EEE3;
+  --pen-nib-side: #CFC4AE;
+  --pen-nib-hi: #F3EEE3;
+  --pen-nib-core: #F3EEE3;
+  --pen-nib-stroke: #111111;
+  --pen-nib-engrave: #111111;
+  --pen-slit: #111111;
+  --pen-shadow-color: rgba(17, 17, 17, 0.22);
+}
+
+/* ==========================================================================
+   RESET & BASE
+   ========================================================================== */
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+html {
+  scroll-behavior: smooth;
+  font-size: 16px;
+  background-color: var(--cream);
+  color: var(--ink);
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+body {
+  font-family: var(--font-sans);
+  line-height: 1.6;
+  overflow-x: clip;
+  position: relative;
+  background-color: var(--cream);
+  color: var(--ink);
+}
+
+body.has-custom-cursor,
+body.has-custom-cursor * {
+  cursor: none !important;
+}
+
+::selection {
+  background-color: var(--orange);
+  color: var(--cream);
+}
+
+.section--orange ::selection {
+  background-color: var(--ink);
+  color: var(--cream);
+}
+
+a {
+  color: inherit;
+  text-decoration: none;
+}
+
+button {
+  font: inherit;
+  color: inherit;
+  background: none;
+  border: none;
+}
+
+:focus-visible {
+  outline: 2px solid var(--orange);
+  outline-offset: 4px;
+}
+
+.section--orange :focus-visible,
+.about__academics :focus-visible {
+  outline-color: var(--ink);
+}
+
+/* Utility classes */
+.handwriting {
+  font-family: var(--font-hand);
+  font-weight: 600;
+  letter-spacing: -0.01em;
+}
+
+.container {
+  width: 100%;
+  max-width: var(--container-max);
+  margin: 0 auto;
+  padding-inline: var(--gutter);
+}
+
+.section {
+  position: relative;
+  width: 100%;
+  min-height: 100vh;
+  min-height: 100svh;
+  z-index: 3;
+}
+
+.section--cream {
+  background-color: var(--cream);
+  color: var(--ink);
+}
+
+.section--ink {
+  background-color: var(--ink);
+  color: var(--cream);
+}
+
+.section--orange {
+  background-color: var(--orange);
+  color: var(--ink);
+}
+
+/* Shared Editorial Heading & Index Styling */
+.section-index {
+  display: inline-block;
+  font-family: var(--font-sans);
+  font-size: 0.78rem;
+  font-weight: 600;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  margin-bottom: 0.75rem;
+}
+
+.section-index--orange {
+  color: var(--orange);
+}
+
+.section-index--ink {
+  color: var(--ink);
+}
+
+.section-heading {
+  font-size: clamp(3rem, 6.2vw, 5.2rem);
+  line-height: 1.0;
+  display: inline-block;
+}
+
+.section-heading--cream {
+  color: var(--cream);
+}
+
+.section-heading--ink {
+  color: var(--ink);
+}
+
+.heading-rule {
+  width: 56px;
+  height: 2px;
+  margin-top: 1.15rem;
+}
+
+.heading-rule--orange {
+  background-color: var(--orange);
+}
+
+.heading-rule--ink {
+  background-color: var(--ink);
+}
+
+/* Pen-written heading clip setup */
+.pen-heading {
+  position: relative;
+  display: inline-flex;
+  flex-direction: column;
+  align-items: flex-start;
+  user-select: text;
+}
+
+.pen-line {
+  position: relative;
+  display: inline-block;
+  white-space: nowrap;
+  clip-path: polygon(0% -18%, 0% -18%, 0% 118%, 0% 118%);
+  will-change: clip-path;
+}
+
+.no-js .pen-line,
+.reduced-motion .pen-line {
+  clip-path: none !important;
+}
+
+/* ==========================================================================
+   CONTINUOUS INK TRACE SVG OVERLAY
+   ========================================================================== */
+
+.ink-trace-svg {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+  z-index: 4;
+  overflow: visible;
+}
+
+.heading-underline {
+  position: absolute;
+  left: -2%;
+  bottom: -0.14em;
+  width: 104%;
+  height: 36px;
+  overflow: visible;
+  pointer-events: none;
+}
+
+.ink-flourish {
+  fill: none;
+  stroke-width: 3.2;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.ink-flourish--orange {
+  stroke: var(--orange);
+}
+
+/* ==========================================================================
+   PAGE 1: LANDING (Cream #F3EEE3 — full 100svh)
+   ========================================================================== */
+
+.landing {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: clamp(2rem, 5vw, 4rem) var(--gutter);
+  overflow: visible;
+}
+
+.landing__stage {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 100%;
+  z-index: 5;
+}
+
+.landing__name-wrap {
+  position: relative;
+  display: inline-flex;
+  align-items: baseline;
+  justify-content: center;
+}
+
+.landing__name {
+  font-size: clamp(3.1rem, 11vw, 9.8rem);
+  font-weight: 700;
+  line-height: 0.94;
+  letter-spacing: -0.025em;
+  color: var(--ink);
+  cursor: pointer;
+  padding-inline: 0.08em;
+  padding-block: 0.08em;
+  outline-offset: 12px;
+}
+
+.landing__pen-rest {
+  position: relative;
+  display: inline-block;
+  width: 0;
+  height: 0;
+  margin-left: clamp(0.65rem, 1.8vw, 1.8rem);
+  transform: translateY(-0.08em);
+  pointer-events: none;
+}
+
+/* ---- Premium Typographic Glitch Effect on "Arnav" ---- */
+.glitch-name .pen-line {
+  position: relative;
+  overflow: visible;
+}
+
+.glitch-name__real {
+  position: relative;
+  display: inline-block;
+  z-index: 2;
+}
+
+.glitch-name__layer {
+  position: absolute;
+  inset: 0;
+  display: inline-block;
+  opacity: 0;
+  pointer-events: none;
+  user-select: none;
+  white-space: nowrap;
+}
+
+.glitch-name__layer--orange {
+  color: var(--orange);
+  z-index: 1;
+}
+
+.glitch-name__layer--ink {
+  color: var(--ink);
+  z-index: 3;
+}
+
+.glitch-name.is-glitching .glitch-name__real {
+  animation: glitch-jitter-main 480ms steps(1, end) both;
+}
+
+.glitch-name.is-glitching .glitch-name__layer--orange {
+  opacity: 0.88;
+  animation: glitch-slice-orange 480ms steps(1, end) both;
+}
+
+.glitch-name.is-glitching .glitch-name__layer--ink {
+  opacity: 0.9;
+  animation: glitch-slice-ink 480ms steps(1, end) both;
+}
+
+@keyframes glitch-jitter-main {
+  0%   { transform: translate(0, 0); }
+  12%  { transform: translate(-2.5px, 0.5px) skewX(-2deg); }
+  26%  { transform: translate(3px, -1px) skewX(3deg); }
+  40%  { transform: translate(-1.5px, 1px) skewX(-1deg); }
+  58%  { transform: translate(2px, 0) skewX(1.5deg); }
+  74%  { transform: translate(-1px, -0.5px); }
+  100% { transform: translate(0, 0); }
+}
+
+@keyframes glitch-slice-orange {
+  0%   { transform: translate(0, 0); clip-path: inset(0 0 100% 0); }
+  10%  { transform: translate(7px, -2px); clip-path: inset(14% 0 58% 0); }
+  24%  { transform: translate(-6px, 1px); clip-path: inset(52% 0 22% 0); }
+  38%  { transform: translate(8px, 0); clip-path: inset(30% 0 42% 0); }
+  52%  { transform: translate(-4px, -2px); clip-path: inset(68% 0 8% 0); }
+  68%  { transform: translate(5px, 1px); clip-path: inset(18% 0 64% 0); }
+  84%  { transform: translate(-2px, 0); clip-path: inset(44% 0 46% 0); }
+  100% { transform: translate(0, 0); clip-path: inset(0 0 100% 0); opacity: 0; }
+}
+
+@keyframes glitch-slice-ink {
+  0%   { transform: translate(0, 0); clip-path: inset(100% 0 0 0); }
+  14%  { transform: translate(-7px, 2px); clip-path: inset(62% 0 14% 0); }
+  28%  { transform: translate(6px, -1px); clip-path: inset(20% 0 58% 0); }
+  44%  { transform: translate(-5px, 0); clip-path: inset(42% 0 32% 0); }
+  60%  { transform: translate(4px, 1.5px); clip-path: inset(8% 0 72% 0); }
+  76%  { transform: translate(-2px, -1px); clip-path: inset(54% 0 30% 0); }
+  100% { transform: translate(0, 0); clip-path: inset(100% 0 0 0); opacity: 0; }
+}
+
+/* ==========================================================================
+   PAGE 2: ABOUT ME + ACADEMICS (Ink Black #111111 — full 100svh)
+   Editorial magazine spread combining narrative & NIAT Pune 2026–2030
+   ========================================================================== */
+
+.about {
+  display: flex;
+  align-items: center;
+  padding-block: clamp(4.5rem, 9vh, 6.5rem);
+}
+
+.about__spread {
+  position: relative;
+  z-index: 5;
+  display: grid;
+  grid-template-columns: minmax(270px, 0.82fr) minmax(0, 1.18fr);
+  gap: clamp(3rem, 7vw, 7rem);
+  align-items: center;
+}
+
+.about__left {
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: clamp(2.8rem, 7vh, 5.2rem);
+}
+
+.about__header {
+  position: relative;
+}
+
+/* Integrated Academics Editorial Stamp inside the dark spread */
+.about__academics {
+  position: relative;
+  background-color: var(--orange);
+  color: var(--ink);
+  padding: clamp(1.5rem, 2.8vw, 2.25rem) clamp(1.6rem, 3vw, 2.4rem);
+  border-radius: 4px;
+  max-width: 400px;
+}
+
+.about__academics-heading {
+  font-size: clamp(2.2rem, 3.8vw, 3.1rem);
+  line-height: 0.96;
+  color: var(--ink);
+}
+
+.about__academics-divider {
+  width: 100%;
+  height: 1.5px;
+  background-color: rgba(17, 17, 17, 0.28);
+  margin-block: clamp(0.95rem, 1.8vh, 1.35rem);
+}
+
+.about__academics-meta {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 1rem;
+  flex-wrap: wrap;
+}
+
+.about__academics-school {
+  font-family: var(--font-sans);
+  font-size: clamp(1.35rem, 2.2vw, 1.85rem);
+  font-weight: 600;
+  letter-spacing: -0.025em;
+  color: var(--ink);
+  line-height: 1.1;
+}
+
+.about__academics-years {
+  font-family: var(--font-sans);
+  font-size: clamp(0.96rem, 1.35vw, 1.18rem);
+  font-weight: 600;
+  letter-spacing: 0.06em;
+  font-variant-numeric: tabular-nums;
+  color: var(--cream);
+}
+
+/* Right narrative column */
+.about__right {
+  position: relative;
+  padding-left: clamp(0rem, 2.5vw, 2.6rem);
+  border-left: 1px solid var(--cream-hairline);
+}
+
+.about__body {
+  display: flex;
+  flex-direction: column;
+  gap: clamp(1.25rem, 2.6vh, 1.8rem);
+  max-width: 56ch;
+}
+
+.about__body p {
+  font-size: clamp(1.04rem, 1.32vw, 1.2rem);
+  line-height: 1.76;
+  color: var(--cream-muted);
+  font-weight: 400;
+}
+
+.about__body .about__lead {
+  font-size: clamp(1.3rem, 2.0vw, 1.72rem);
+  line-height: 1.48;
+  color: var(--cream);
+  font-weight: 500;
+  letter-spacing: -0.015em;
+}
+
+/* ==========================================================================
+   PAGE 3: MY SKILLS (Cream #F3EEE3 — sticky 100svh)
+   Tall outer track + Sticky split viewport (fixed left + 1 card right)
+   ========================================================================== */
+
+.skills-track {
+  position: relative;
+  height: 440vh;
+  background-color: var(--cream);
+  color: var(--ink);
+  z-index: 3;
+}
+
+.skills-sticky {
+  position: sticky;
+  top: 0;
+  height: 100vh;
+  height: 100svh;
+  min-height: 600px;
+  display: flex;
+  align-items: center;
+  overflow: hidden;
+  background-color: var(--cream);
+}
+
+.skills-trace-svg {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+  z-index: 4;
+}
+
+.skills-trace-path {
+  fill: none;
+  stroke: rgba(17, 17, 17, 0.24);
+  stroke-width: 1.5;
+  stroke-linecap: round;
+  stroke-dasharray: 4 6;
+}
+
+.skills__layout {
+  position: relative;
+  z-index: 5;
+  display: grid;
+  grid-template-columns: minmax(250px, 0.78fr) minmax(0, 1.22fr);
+  gap: clamp(2rem, 5vw, 5.5rem);
+  align-items: center;
+  width: 100%;
+}
+
+.skills__left {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+}
+
+.skills__rail {
+  margin-top: clamp(2rem, 4.5vh, 3.5rem);
+  display: flex;
+  align-items: center;
+  gap: 1.15rem;
+}
+
+.skills__rail-line {
+  position: relative;
+  width: 2px;
+  height: 132px;
+  background-color: var(--ink-hairline);
+  border-radius: 2px;
+  overflow: hidden;
+}
+
+.skills__rail-fill {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 25%;
+  background-color: var(--orange);
+  transform-origin: top center;
+  transition: transform 240ms cubic-bezier(0.22, 1, 0.36, 1), height 240ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.skills__rail-steps {
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  height: 136px;
+}
+
+.skills__step {
+  font-family: var(--font-sans);
+  font-size: 0.78rem;
+  font-weight: 600;
+  letter-spacing: 0.14em;
+  color: rgba(17, 17, 17, 0.36);
+  text-align: left;
+  cursor: pointer;
+  padding: 2px 4px;
+  transition: color 260ms ease, transform 260ms ease;
+}
+
+.skills__step:hover {
+  color: var(--ink);
+}
+
+.skills__step.is-active {
+  color: var(--orange);
+  transform: translateX(4px);
+}
+
+.skills__stage {
+  position: relative;
+  width: 100%;
+  min-height: clamp(440px, 64vh, 580px);
+}
+
+.skill-card {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  padding: clamp(1.8rem, 3.6vw, 3.1rem);
+  border-radius: 4px;
+  opacity: 0;
+  pointer-events: none;
+  transform: translateY(36px) scale(0.985);
+  transition:
+    opacity 440ms cubic-bezier(0.22, 1, 0.36, 1),
+    transform 520ms cubic-bezier(0.22, 1, 0.36, 1);
+  will-change: opacity, transform;
+}
+
+.skill-card.is-past {
+  opacity: 0;
+  transform: translateY(-34px) scale(0.985);
+}
+
+.skill-card.is-future {
+  opacity: 0;
+  transform: translateY(36px) scale(0.985);
+}
+
+.skill-card.is-active {
+  opacity: 1;
+  pointer-events: auto;
+  transform: translateY(0) scale(1);
+  z-index: 2;
+}
+
+.skill-card--ink {
+  background-color: var(--ink);
+  color: var(--cream);
+}
+
+.skill-card--ink .skill-card__num {
+  color: var(--orange);
+}
+
+.skill-card--ink .skill-card__list li {
+  border-bottom-color: var(--cream-hairline);
+}
+
+.skill-card--orange {
+  background-color: var(--orange);
+  color: var(--cream);
+}
+
+.skill-card--orange .skill-card__num,
+.skill-card--orange .skill-card__title {
+  color: var(--ink);
+}
+
+.skill-card--orange .skill-card__list li {
+  color: var(--ink);
+  border-bottom-color: rgba(17, 17, 17, 0.24);
+  font-weight: 500;
+}
+
+.skill-card--cream {
+  background-color: var(--cream);
+  color: var(--ink);
+  border: 1.5px solid var(--ink);
+}
+
+.skill-card--cream .skill-card__num {
+  color: var(--orange);
+}
+
+.skill-card--cream .skill-card__list li {
+  border-bottom-color: var(--ink-hairline);
+}
+
+.skill-card__head {
+  margin-bottom: clamp(1.2rem, 2.4vh, 2rem);
+}
+
+.skill-card__num {
+  display: block;
+  font-size: 0.76rem;
+  font-weight: 600;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  margin-bottom: 0.55rem;
+}
+
+.skill-card__title {
+  font-size: clamp(2.25rem, 4.2vw, 3.6rem);
+  line-height: 0.98;
+}
+
+.skill-card__list {
+  list-style: none;
+  display: flex;
+  flex-direction: column;
+  width: 100%;
+}
+
+.skill-card__list li {
+  font-size: clamp(1.02rem, 1.38vw, 1.24rem);
+  line-height: 1.4;
+  padding-block: clamp(0.55rem, 1.15vh, 0.85rem);
+  border-bottom: 1px solid;
+  letter-spacing: -0.005em;
+}
+
+.skill-card__list li:last-child {
+  border-bottom: none;
+  padding-bottom: 0;
+}
+
+.skill-card__list--dense {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  column-gap: clamp(1.2rem, 2.8vw, 2.4rem);
+}
+
+.skill-card__list--dense li {
+  font-size: clamp(0.88rem, 1.04vw, 0.98rem);
+  padding-block: clamp(0.45rem, 0.92vh, 0.68rem);
+}
+
+.skill-card__list--dense li:last-child {
+  grid-column: 1 / -1;
+  border-bottom: none;
+}
+
+/* ==========================================================================
+   PAGE 4: CONTACT (Burnt Orange #D9541E — full 100svh)
+   ========================================================================== */
+
+.contact {
+  display: flex;
+  align-items: center;
+  padding-block: clamp(4.5rem, 9vh, 6.5rem) clamp(3rem, 6vh, 4.2rem);
+}
+
+.contact__layout {
+  position: relative;
+  z-index: 5;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  gap: clamp(2.8rem, 6.5vh, 4.8rem);
+}
+
+.contact__heading {
+  font-size: clamp(2.6rem, 6vw, 5.4rem);
+  line-height: 1.04;
+  color: var(--ink);
+  max-width: 100%;
+}
+
+.contact__links {
+  list-style: none;
+  border-top: 1.5px solid var(--ink-hairline);
+}
+
+.contact__item {
+  border-bottom: 1.5px solid var(--ink-hairline);
+}
+
+.contact__link {
+  position: relative;
+  display: grid;
+  grid-template-columns: minmax(110px, 0.35fr) minmax(0, 1fr) auto;
+  align-items: center;
+  gap: 1rem 2rem;
+  padding-block: clamp(1.35rem, 2.8vh, 2.1rem);
+  transition: padding-left 320ms cubic-bezier(0.22, 1, 0.36, 1);
+  overflow: hidden;
+}
+
+.contact__link::after {
+  content: '';
+  position: absolute;
+  left: 0;
+  bottom: 0;
+  width: 100%;
+  height: 2.5px;
+  background-color: var(--ink);
+  transform: scaleX(0);
+  transform-origin: left center;
+  transition: transform 420ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.contact__link:hover,
+.contact__link:focus-visible {
+  padding-left: 12px;
+}
+
+.contact__link:hover::after,
+.contact__link:focus-visible::after {
+  transform: scaleX(1);
+}
+
+.contact__label {
+  font-size: 0.78rem;
+  font-weight: 600;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  color: var(--cream);
+}
+
+.contact__value {
+  font-size: clamp(1.06rem, 1.8vw, 1.52rem);
+  font-weight: 500;
+  color: var(--ink);
+  word-break: break-word;
+}
+
+.contact__arrow {
+  font-size: 1.45rem;
+  color: var(--ink);
+  transition: transform 300ms cubic-bezier(0.22, 1, 0.36, 1), color 260ms ease;
+}
+
+.contact__link:hover .contact__arrow {
+  transform: translate(4px, -4px);
+  color: var(--cream);
+}
+
+.contact__footer {
+  display: flex;
+  align-items: center;
+  gap: 0.6rem;
+  padding-top: 0.8rem;
+}
+
+.contact__sig {
+  font-family: var(--font-hand);
+  font-size: 2rem;
+  font-weight: 600;
+  color: var(--ink);
+}
+
+.contact__dot {
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background-color: var(--cream);
+}
+
+/* ==========================================================================
+   SIGNATURE CLASSIC FOUNTAIN PEN LAYER
+   ========================================================================== */
+
+.fountain-pen-layer {
+  position: fixed;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+  z-index: 40;
+  overflow: visible;
+}
+
+.fountain-pen-rig {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 0;
+  height: 0;
+  transform-origin: 0 0;
+  will-change: transform;
+  pointer-events: none;
+}
+
+.fountain-pen-svg {
+  position: absolute;
+  left: -60px;
+  top: -215px;
+  width: 120px;
+  height: 235px;
+  overflow: visible;
+  display: block;
+}
+
+.fountain-pen-rig svg * {
+  transition:
+    fill 320ms ease,
+    stroke 320ms ease,
+    stop-color 320ms ease;
+}
+
+.pen-shadow-group {
+  transform-origin: 0 0;
+  will-change: transform, opacity;
+}
+
+/* ==========================================================================
+   CLICKABLE PEN TRIGGER & HANDWRITTEN INDEX MENU
+   ========================================================================== */
+
+.pen-menu-trigger {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 78px;
+  height: 78px;
+  margin-left: -26px;
+  margin-top: -54px;
+  border-radius: 50%;
+  z-index: 45;
+  cursor: pointer;
+  background: transparent;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: opacity 260ms ease;
+}
+
+.pen-menu-trigger__ring {
+  position: absolute;
+  inset: 6px;
+  border-radius: 50%;
+  border: 1.5px solid var(--orange);
+  opacity: 0;
+  transform: scale(0.76);
+  transition: opacity 280ms ease, transform 320ms cubic-bezier(0.22, 1, 0.36, 1);
+  pointer-events: none;
+}
+
+.pen-menu-trigger.is-resting .pen-menu-trigger__ring {
+  animation: pen-ring-breathe 2.9s ease-in-out infinite;
+}
+
+.pen-menu-trigger:hover .pen-menu-trigger__ring,
+.pen-menu-trigger:focus-visible .pen-menu-trigger__ring,
+.pen-menu-trigger[aria-expanded="true"] .pen-menu-trigger__ring {
+  opacity: 0.9;
+  transform: scale(1);
+  animation: none;
+}
+
+@keyframes pen-ring-breathe {
+  0%, 100% {
+    opacity: 0.16;
+    transform: scale(0.84);
+  }
+  50% {
+    opacity: 0.56;
+    transform: scale(1.04);
+  }
+}
+
+.pen-nav-menu {
+  position: fixed;
+  z-index: 50;
+  min-width: 224px;
+  padding: 1.05rem 1.2rem;
+  border-radius: 4px;
+  transform-origin: top left;
+  opacity: 0;
+  transform: scale(0.92) translateY(-6px);
+  transition:
+    opacity 240ms cubic-bezier(0.22, 1, 0.36, 1),
+    transform 280ms cubic-bezier(0.22, 1, 0.36, 1),
+    background-color 260ms ease,
+    border-color 260ms ease,
+    color 260ms ease;
+  pointer-events: none;
+}
+
+.pen-nav-menu[data-surface="cream"] {
+  background-color: var(--cream);
+  color: var(--ink);
+  border: 1.5px solid var(--ink);
+}
+
+.pen-nav-menu[data-surface="ink"] {
+  background-color: var(--ink);
+  color: var(--cream);
+  border: 1.5px solid var(--cream-hairline);
+}
+
+.pen-nav-menu[data-surface="orange"] {
+  background-color: var(--ink);
+  color: var(--cream);
+  border: 1.5px solid var(--cream);
+}
+
+.pen-nav-menu.is-open {
+  opacity: 1;
+  transform: scale(1) translateY(0);
+  pointer-events: auto;
+}
+
+.pen-nav-menu__list {
+  list-style: none;
+  display: flex;
+  flex-direction: column;
+}
+
+.pen-nav-menu__list li + li {
+  border-top: 1px solid rgba(17, 17, 17, 0.14);
+}
+
+.pen-nav-menu[data-surface="ink"] .pen-nav-menu__list li + li,
+.pen-nav-menu[data-surface="orange"] .pen-nav-menu__list li + li {
+  border-top-color: rgba(243, 238, 227, 0.16);
+}
+
+.pen-nav-menu__link {
+  display: flex;
+  align-items: baseline;
+  gap: 0.78rem;
+  padding-block: 0.56rem;
+  transition: transform 220ms cubic-bezier(0.22, 1, 0.36, 1), color 200ms ease;
+}
+
+.pen-nav-menu__link:hover,
+.pen-nav-menu__link:focus-visible {
+  transform: translateX(6px);
+  color: var(--orange);
+}
+
+.pen-nav-menu__idx {
+  font-family: var(--font-sans);
+  font-size: 0.7rem;
+  font-weight: 600;
+  letter-spacing: 0.14em;
+  color: var(--orange);
+  min-width: 1.8rem;
+}
+
+.pen-nav-menu__text {
+  font-size: 1.72rem;
+  line-height: 1.05;
+}
+
+/* ==========================================================================
+   CUSTOM CIRCULAR CURSOR (Fine pointer desktop only)
+   ========================================================================== */
+
+.custom-cursor {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 0;
+  height: 0;
+  pointer-events: none;
+  z-index: 9999;
+  opacity: 0;
+  transition: opacity 200ms ease;
+  will-change: transform;
+}
+
+.custom-cursor.is-visible {
+  opacity: 1;
+}
+
+.custom-cursor__dot {
+  position: absolute;
+  width: 14px;
+  height: 14px;
+  margin-left: -7px;
+  margin-top: -7px;
+  border-radius: 50%;
+  background-color: var(--ink);
+  border: 1.5px solid transparent;
+  transition:
+    width 220ms cubic-bezier(0.22, 1, 0.36, 1),
+    height 220ms cubic-bezier(0.22, 1, 0.36, 1),
+    margin 220ms cubic-bezier(0.22, 1, 0.36, 1),
+    background-color 200ms ease,
+    border-color 200ms ease,
+    transform 160ms ease;
+}
+
+.custom-cursor[data-surface="cream"] .custom-cursor__dot {
+  background-color: var(--ink);
+}
+
+.custom-cursor[data-surface="ink"] .custom-cursor__dot {
+  background-color: var(--cream);
+}
+
+.custom-cursor[data-surface="orange"] .custom-cursor__dot {
+  background-color: var(--ink);
+}
+
+.custom-cursor.is-hovering .custom-cursor__dot {
+  width: 34px;
+  height: 34px;
+  margin-left: -17px;
+  margin-top: -17px;
+  background-color: transparent;
+  border-color: var(--orange);
+  border-width: 2px;
+}
+
+.custom-cursor[data-surface="orange"].is-hovering .custom-cursor__dot {
+  border-color: var(--ink);
+}
+
+.custom-cursor.is-pressing .custom-cursor__dot {
+  transform: scale(0.84);
+}
+
+@media (hover: none), (pointer: coarse) {
+  .custom-cursor {
+    display: none !important;
+  }
+}
+
+/* ==========================================================================
+   RESPONSIVE DESIGN (Laptop / Tablet / Mobile)
+   ========================================================================== */
+
+@media (max-width: 920px) {
+  .about__spread {
+    grid-template-columns: 1fr;
+    gap: 2.2rem;
+    align-content: center;
+  }
+
+  .about__left {
+    gap: 1.8rem;
+  }
+
+  .about__right {
+    padding-left: 0;
+    border-left: none;
+    padding-top: 1.6rem;
+    border-top: 1px solid var(--cream-hairline);
+  }
+
+  .about__academics {
+    max-width: 100%;
+  }
+
+  .skills-track {
+    height: 400vh;
+  }
+
+  .skills__layout {
+    grid-template-columns: 1fr;
+    grid-template-rows: auto 1fr;
+    gap: 1.5rem;
+    align-content: center;
+    padding-block: 1.4rem;
+    height: 100%;
+  }
+
+  .skills__left {
+    width: 100%;
+    flex-direction: row;
+    flex-wrap: wrap;
+    align-items: baseline;
+    justify-content: space-between;
+    gap: 0.6rem 1.4rem;
+  }
+
+  .skills__left .section-index,
+  .skills__left .heading-rule {
+    display: none;
+  }
+
+  .skills__rail {
+    margin-top: 0;
+    flex-direction: row;
+    align-items: center;
+    gap: 0.7rem;
+  }
+
+  .skills__rail-line {
+    width: 68px;
+    height: 2px;
+  }
+
+  .skills__rail-fill {
+    width: 25%;
+    height: 100%;
+    transform-origin: left center;
+  }
+
+  .skills__rail-steps {
+    flex-direction: row;
+    height: auto;
+    gap: 0.4rem;
+  }
+
+  .skills__step.is-active {
+    transform: translateY(-2px);
+  }
+
+  .skills__stage {
+    min-height: 0;
+    height: min(64svh, 520px);
+    align-self: start;
+  }
+
+  .skill-card {
+    padding: clamp(1.35rem, 4.5vw, 2.2rem);
+    overflow: hidden;
+  }
+
+  .skill-card__list--dense {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    column-gap: 1rem;
+  }
+
+  .skill-card__list--dense li {
+    font-size: 0.84rem;
+    padding-block: 0.4rem;
+  }
+
+  .contact__link {
+    grid-template-columns: 1fr auto;
+    gap: 0.35rem 1rem;
+  }
+
+  .contact__label {
+    grid-column: 1 / -1;
+  }
+}
+
+@media (max-width: 580px) {
+  .landing__name {
+    font-size: clamp(2.35rem, 12.2vw, 4.4rem);
+  }
+
+  .landing__pen-rest {
+    margin-left: 0.55rem;
+  }
+
+  .section-heading {
+    font-size: clamp(2.6rem, 11vw, 3.6rem);
+  }
+
+  .about__academics-heading {
+    font-size: 2.1rem;
+  }
+
+  .skill-card__title {
+    font-size: clamp(1.9rem, 8.2vw, 2.6rem);
+  }
+
+  .skill-card__list--dense {
+    grid-template-columns: 1fr;
+  }
+
+  .skill-card__list--dense li {
+    font-size: 0.82rem;
+    padding-block: 0.34rem;
+    line-height: 1.28;
+  }
+
+  .skill-card__list--dense li:last-child {
+    grid-column: auto;
+  }
+
+  .skills__stage {
+    height: min(68svh, 535px);
+  }
+
+  .skills__rail-line {
+    display: none;
+  }
+
+  .contact__heading {
+    font-size: clamp(2.1rem, 8.6vw, 3rem);
+    line-height: 1.1;
+  }
+
+  .pen-menu-trigger {
+    width: 62px;
+    height: 62px;
+    margin-left: -20px;
+    margin-top: -42px;
+  }
+
+  .pen-nav-menu {
+    min-width: 196px;
+  }
+
+  .pen-nav-menu__text {
+    font-size: 1.5rem;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+
+  .pen-line {
+    clip-path: none !important;
+  }
+
+  .glitch-name.is-glitching .glitch-name__real,
+  .glitch-name.is-glitching .glitch-name__layer {
+    animation: none !important;
+  }
+
+  .pen-menu-trigger.is-resting .pen-menu-trigger__ring {
+    animation: none !important;
+  }
+
+  .skill-card {
+    transition: opacity 180ms ease;
+  }
+}
